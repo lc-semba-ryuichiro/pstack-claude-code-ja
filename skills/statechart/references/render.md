@@ -1,14 +1,18 @@
 # Render a chart
 
-表示する各 `.mmd` ファイルを npm パッケージ `pele@1.9.0` でレンダリングし、ユーザーに SVG を渡します。Pele はリポジトリ外に一度だけインストールします。各 SVG は対応する `.mmd` ファイルの隣に同じ名前で書き出します。API は https://pele.run/api にあります。`render` のオプションには `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }` を渡してください（Pele のデフォルト値は 500 状態のチャートに対して小さすぎます）。Pele が `PeleError` をスローした場合は、Mermaid テキストとエラー内容をユーザーに提示します。
+提示する各 `.mmd` ファイルは npm パッケージ `pele@1.9.0` でレンダリングし、生成された SVG をオペレーターに渡してください。Pele はリポジトリの外側に1回だけインストールします。各 SVG は元の `.mmd` ファイルと同じ場所に、同じファイル名（拡張子 `.svg`）で書き出してください。API エンドポイントは https://pele.run/api です。`render` のオプションには `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }` を渡してください（Pele のデフォルト上限は 500 状態規模のチャートに対して小さすぎるためです）。Pele が `PeleError` をスローした場合は、Mermaid テキストとエラー内容をオペレーターに提示してください。
 
 ## 配色
 
-Pele は Mermaid の `theme` と `themeVariables` を無視します。`.pele` に対して `--pele-*` CSS 変数を設定してください（一覧は https://pele.run/theming にあります）。コマンドは各状態にそのグループのカラークラス（例: `class sN teal`）を付与します。また、不正な状態には `class sN breaks` または `class sN mayBreak` を、バグへの最短パス上の各状態には `class sN bugPath` を、PROPERTY の反例が無限に繰り返す各状態には `class sN repeats` をマークします。Pele はこれらのクラスを状態のノードに付与するため、CSS で各クラスに色を付けます。
+Pele は Mermaid の `theme` や `themeVariables` を無視します。代わりに `.pele` セレクタ上で `--pele-*` CSS 変数を設定してください（変数一覧は https://pele.run/theming にあります）。
 
-`.mmd` ファイルには、任意の Mermaid ビューアーでバグマークが表示されるよう `breaks` と `mayBreak` の `classDef` 行が含まれていますが、グループカラー、`bugPath`、`repeats` の `classDef` はありません。Pele は各 `classDef` の色をノードの `style` 属性として書き出すため、`style` 属性が通常の CSS ルールに勝ってしまいます。そのため、以下のマーク用ルールでは `!important` を使用します。これがないと、ダークテーマでもライトテーマのマーク色が残ってしまいます。バグマークは塗りつぶし（fill）とテキスト色を設定し、`bugPath` と `repeats` は枠線（border）を設定します。マークがグループカラーの上に表示されるよう、グループカラーの後にマークのルールを配置してください。
+TLA+ ステートチャート（`stateDiagram-v2`）では、コマンドが各状態に所属グループのカラークラス（`class sN teal` など）を付与します。また、問題のある状態には `class sN breaks` または `class sN mayBreak`、バグへ至る最短パス上の状態には `class sN bugPath`、`PROPERTY` の反例で無限に繰り返される状態には `class sN repeats` を付与します。`.mmd` ファイル内には `breaks` と `mayBreak` 用の `classDef` 行のみが出力され、グループ色や `bugPath`、`repeats` 用の `classDef` は含まれません。
 
-以下の色は推奨設定（旧スキルのカラー）です。各 SVG の先頭にある `<style>` 要素内に配置してください。これにより、各 SVG がビューアーのライト／ダーク設定に追従するようになります。
+Lean 4 の証明チャート（`flowchart TD`）では、`lemmas.mmd` と `proof.mmd` が `target`、`goalRoot`、`subRoot`、`termRoot`、`closed`、`sorry`、`error`、`open`、`axiom`、`native`、`restsOn`、`doubtPath`、`folded`、`stub`、`note` の各クラスに対する `classDef` と `class` 割り当てを出力します。フローチャートのノードは形状に応じて `rect`、`polygon`、`circle` のいずれかとして描画されるため、以下の CSS ルールでは3種類すべての要素をターゲットにしています。
+
+Pele は各 `classDef` の色をノード上のインライン `style` 属性として書き出しますが、インライン `style` 属性は通常の CSS ルールよりも優先されます。そのため、ダークテーマでもライトテーマ用の `classDef` 色を上書きできるよう、以下のマーク用ルールには `!important` を付けています。また、マーク表示がグループ色より上に重なるよう、マーク用ルールはグループ色の定義よりも後ろに配置してください。
+
+ビューアーのライト／ダーク設定に画像が自動で追従するよう、この `<style>` ブロックを各 SVG の先頭に挿入してください。
 
 ```css
 .pele {
@@ -52,6 +56,79 @@ Pele は Mermaid の `theme` と `themeVariables` を無視します。`.pele` �
   stroke-width: 2.5px !important;
   stroke-dasharray: 6 3;
 }
+.pele .target rect, .pele .target polygon, .pele .target circle {
+  fill: #e8f2ff !important;
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .target text { fill: #0d4ea6 !important; }
+.pele .goalRoot rect, .pele .goalRoot polygon, .pele .goalRoot circle {
+  fill: #e8f2ff !important;
+  stroke: #1680f3 !important;
+  stroke-width: 2px !important;
+}
+.pele .goalRoot text { fill: #0d4ea6 !important; }
+.pele .subRoot rect, .pele .subRoot polygon, .pele .subRoot circle {
+  fill: #eef2ff !important;
+  stroke: #6366f1 !important;
+  stroke-width: 2px !important;
+}
+.pele .subRoot text { fill: #3730a3 !important; }
+.pele .termRoot rect, .pele .termRoot polygon, .pele .termRoot circle {
+  fill: #f0fdfa !important;
+  stroke: #0d9488 !important;
+  stroke-width: 2px !important;
+}
+.pele .termRoot text { fill: #115e59 !important; }
+.pele .closed rect, .pele .closed polygon, .pele .closed circle {
+  fill: #e9f7ef !important;
+  stroke: #229954 !important;
+  stroke-width: 1.5px !important;
+}
+.pele .closed text { fill: #145a32 !important; }
+.pele .folded rect, .pele .folded polygon, .pele .folded circle {
+  fill: #f3ecff !important;
+  stroke: #8b5cf6 !important;
+  stroke-width: 1.5px !important;
+}
+.pele .folded text { fill: #5b21b6 !important; }
+.pele .stub rect, .pele .stub polygon, .pele .stub circle {
+  fill: #f4f4f5 !important;
+  stroke: #71717a !important;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 5 3;
+}
+.pele .stub text { fill: #52525b !important; }
+.pele .note rect, .pele .note polygon, .pele .note circle {
+  fill: #fafafa !important;
+  stroke: #d4d4d8 !important;
+  stroke-width: 1px !important;
+}
+.pele .note text { fill: #52525b !important; }
+.pele .doubtPath rect, .pele .doubtPath polygon, .pele .doubtPath circle {
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .open rect, .pele .open polygon, .pele .open circle,
+.pele .axiom rect, .pele .axiom polygon, .pele .axiom circle,
+.pele .restsOn rect, .pele .restsOn polygon, .pele .restsOn circle {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .open text, .pele .axiom text, .pele .restsOn text {
+  fill: #b85a06 !important;
+}
+.pele .sorry rect, .pele .sorry polygon, .pele .sorry circle,
+.pele .error rect, .pele .error polygon, .pele .error circle,
+.pele .native rect, .pele .native polygon, .pele .native circle {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .sorry text, .pele .error text, .pele .native text {
+  fill: #cd2834 !important;
+}
 @media (prefers-color-scheme: dark) {
   .pele {
     --pele-bg: #1f1f1f;
@@ -88,6 +165,67 @@ Pele は Mermaid の `theme` と `themeVariables` を無視します。`.pele` �
   }
   .pele .repeats rect {
     stroke: #9a3fcf !important;
+  }
+  .pele .target rect, .pele .target polygon, .pele .target circle {
+    fill: #172d47 !important;
+    stroke: #4c9aff !important;
+  }
+  .pele .target text { fill: #9cc9ff !important; }
+  .pele .goalRoot rect, .pele .goalRoot polygon, .pele .goalRoot circle {
+    fill: #172d47 !important;
+    stroke: #4c9aff !important;
+  }
+  .pele .goalRoot text { fill: #9cc9ff !important; }
+  .pele .subRoot rect, .pele .subRoot polygon, .pele .subRoot circle {
+    fill: #1e1b4b !important;
+    stroke: #818cf8 !important;
+  }
+  .pele .subRoot text { fill: #c7d2fe !important; }
+  .pele .termRoot rect, .pele .termRoot polygon, .pele .termRoot circle {
+    fill: #134e4a !important;
+    stroke: #2dd4bf !important;
+  }
+  .pele .termRoot text { fill: #99f6e4 !important; }
+  .pele .closed rect, .pele .closed polygon, .pele .closed circle {
+    fill: #153323 !important;
+    stroke: #34d399 !important;
+  }
+  .pele .closed text { fill: #86efac !important; }
+  .pele .folded rect, .pele .folded polygon, .pele .folded circle {
+    fill: #2c1f4a !important;
+    stroke: #a78bfa !important;
+  }
+  .pele .folded text { fill: #ddd6fe !important; }
+  .pele .stub rect, .pele .stub polygon, .pele .stub circle {
+    fill: #27272a !important;
+    stroke: #a1a1aa !important;
+  }
+  .pele .stub text { fill: #d4d4d8 !important; }
+  .pele .note rect, .pele .note polygon, .pele .note circle {
+    fill: #262626 !important;
+    stroke: #52525b !important;
+  }
+  .pele .note text { fill: #d4d4d8 !important; }
+  .pele .doubtPath rect, .pele .doubtPath polygon, .pele .doubtPath circle {
+    stroke: #cf2b35 !important;
+  }
+  .pele .open rect, .pele .open polygon, .pele .open circle,
+  .pele .axiom rect, .pele .axiom polygon, .pele .axiom circle,
+  .pele .restsOn rect, .pele .restsOn polygon, .pele .restsOn circle {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .open text, .pele .axiom text, .pele .restsOn text {
+    fill: #ffa257 !important;
+  }
+  .pele .sorry rect, .pele .sorry polygon, .pele .sorry circle,
+  .pele .error rect, .pele .error polygon, .pele .error circle,
+  .pele .native rect, .pele .native polygon, .pele .native circle {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .sorry text, .pele .error text, .pele .native text {
+    fill: #ff6463 !important;
   }
 }
 ```

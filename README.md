@@ -116,6 +116,7 @@ morning.
 | [`/pstack:poteto-help`](./skills/poteto-help/SKILL.md) | pstack を使い始めたばかりで、どのスキル、プレイブック、または原則が適しているか分からないとき。やりたいことをヒアリングして回答し、そのまま入力できるプロンプトを提示します。`/pstack:poteto-help` と入力したときのみ実行されます。 |
 | [`/pstack:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 作業を開始する前に、エージェント自身の言葉でゴールと課題を再確認させたいとき。`/pstack:in-your-own-words` と入力したときのみ実行されます。 |
 | [`/pstack:sharpen`](./skills/sharpen/SKILL.md) | 送信前のプロンプトを「肥大化」させるのではなく「深化」させたいとき。トッププロフェッショナルなら当然行うが指示されていなかったこと、出発点となる一次情報、手法とツール、結果の正しさを確かめる外部検証を組み込みます。実験で決着がつく選択はプロトタイプを作るよう指示し、プロダクトや好みの選択はユーザーに委ねる形で書き直したプロンプトを返します（タスク自体は実行しません）。`/pstack:sharpen` と入力したときのみ実行されます。 |
+| [`/pstack:reframe`](./skills/reframe/SKILL.md) | 自分が作ろうとしているものに適切な名前（専門用語）を付けられず、エージェントに明確な指示を出せないときに使います。手元のファイルとあなた自身の言葉から出発し、複数の課題に解釈できる場合は候補となる 2〜3 個の課題をそれぞれの見分け方とともに挙げたうえで、最も可能性の高いものを選びます。次に、実装内容に大きな影響を与える順に 8〜12 個の専門用語を提示し、それぞれがあなたの説明のどの部分を指すのか、そしてリンクの疎通確認済みの実在プロジェクトでの用例と紐づけます。さらに、同じ構造の問題を別の名前で解決してきた 2〜3 個の隣接分野から用語を借り、それぞれの類推がどこで破綻するかも明記したうえで、新しい語彙を使ってあなたの説明文を書き直します。`/pstack:reframe` を入力したときだけ実行されます。 |
 | [`/pstack:how`](./skills/how/SKILL.md) | サブシステムがどのように動作するかのウォークスルーが欲しいとき。 |
 | [`/pstack:why`](./skills/why/SKILL.md) | なぜそのように作られたのか理由を知りたいとき。コードではなく記録（それを導入したコミットや PR の議論、その後の各変更履歴、記録が薄い場合はその他の情報源）に基づいて回答します。作成者の記述を引用し、エージェント自身の推測は明示し、記録からは分からない点も明確に伝えます。 |
 | [`/pstack:recall`](./skills/recall/SKILL.md) | 作業の開始時や再開時に、自分のチャット履歴と共有記録から特定のトピックに関する直近のコンテキストを再構築し、コンパクトな現状ブリーフィングとして受け取りたいとき。 |
@@ -141,7 +142,7 @@ morning.
 | [`/pstack:maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | 検証スキルの機能マップが現在のアプリと乖離してしまったとき。ソースコードの調査と1回の実機パスを実行し、証明された修正のみを含む最大1つの PR を作成します。 |
 | [`/pstack:create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | 競合状態、リトライ、ステートマシン、パーサー、アンセーフコードなどのバグに通常のテストでは到達できないとき。適切なツールで1つの性質を形式検証し、変更のたびに再チェックするプロジェクト固有スキルを生成します。 |
 | [`/pstack:maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | 形式検証の対象コードが前回のチェック以降に変更されたとき。コードに合わせてモデル、ハーネス、または検証性質を更新して再実行し、各失敗が検証側の乖離によるものかコードのバグによるものかを判定します。 |
-| [`/pstack:statechart`](./skills/statechart/SKILL.md) | 仕様書を読むのではなく、振る舞いのオーナーが視覚的に状態を理解する必要があるとき。TLA+ モデルをチェックし、ユーザーから見える挙動を Mermaid のステートチャートとして描画し、ルール違反となる各状態をマークしてそこへ至る最短パスを示します。 |
+| [`/pstack:statechart`](./skills/statechart/SKILL.md) | 挙動や証明のオーナーは、分厚い仕様書を読むのではなく視覚的に全体像を把握する必要があります。TLA+ モデルまたは Lean 4 の証明をチェックして Mermaid 図として描画し、ルール違反の状態や未証明のギャップをすべてマークしたうえで、それぞれに至る最短パスを提示します。 |
 | [`/pstack:unslop`](./skills/unslop/SKILL.md) | 文章をクリーンアップしたいとき。AI 特有の不自然な言い回し（AI tells）を取り除きます。 |
 | [`/pstack:bro`](./skills/bro/SKILL.md) | 直前のメッセージを、専門用語を使わない平易な人間の言葉で言い直してほしいとき。 |
 | [`/pstack:technical-writing`](./skills/technical-writing/SKILL.md) | ドキュメント、RFC、README、PR 説明文、コミットメッセージのための重層的なドキュメント基準（Diátaxis + Google developer style + STE + Global English）。 |

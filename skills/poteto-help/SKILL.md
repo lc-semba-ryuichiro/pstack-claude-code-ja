@@ -62,6 +62,7 @@ pstack のコマンドには、`/pstack:poteto-mode` のように `pstack:` プ�
 | ちょっとした作業ではない本格的なタスクを厳格に進めたい | [`/pstack:poteto-mode`](../poteto-mode/SKILL.md) |
 | 作業を始める前に、エージェントがゴールと課題を正しく理解しているか確認したい | [`/pstack:in-your-own-words`](../in-your-own-words/SKILL.md) |
 | プロンプトを送信する前に、長くするのではなく「深く」書き直したい（トッププロなら何を追加するか、一次情報や手法、外部からの検証視点の組み込みなど）。書き直したプロンプトを返すだけで、タスク自体は実行しない | [`/pstack:sharpen`](../sharpen/SKILL.md) |
+| 自分が作ろうとしているものを指す専門用語（隣接分野から借りた用語を含み、引用元ソースはすべてリンク検証済み）を学び、その新しい語彙で自分の説明文を書き直してほしい | [`/pstack:reframe`](../reframe/SKILL.md) |
 | 現在のコードがどう動いているか、または新しいコードをどこに配置すべきか知りたい | [`/pstack:how`](../how/SKILL.md) |
 | なぜコードがこのような形になっているのか、またはある数値がどこから来たのかを知りたい | [`/pstack:why`](../why/SKILL.md) |
 | 変更内容やサブシステムの仕組みを平易な言葉で分かりやすく解説してほしい | [`/pstack:teach`](../teach/SKILL.md) |
@@ -83,7 +84,7 @@ pstack のコマンドには、`/pstack:poteto-mode` のように `pstack:` プ�
 | 検証スキルと機能マップを、最新のアプリの実態と再び一致させたい | [`/pstack:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | 競合状態や不変条件など、通常のテストでは到達しにくい性質を形式検証したい | [`/pstack:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | カバー対象コードの変更後に形式検証を最新コードと再同期し、失敗が「検証のズレ」か「コードのバグ」かを見極めたい | [`/pstack:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| ユーザーが見る画面遷移を TLA+ モデルで検証済みのチャートとして PM やデザイナーに示し、ルール違反に至る最短パスを可視化したい | [`/pstack:statechart`](../statechart/SKILL.md) |
+| TLA+ モデルまたは Lean 4 の証明を Mermaid チャートとして可視化し、各ルール違反や未証明のギャップに至る最短パスを示してほしい | [`/pstack:statechart`](../statechart/SKILL.md) |
 | パフォーマンス計測値を報告したり判断材料にしたりする前に、妥当性を精査したい | [`/pstack:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | 大規模または複数領域にまたがる変更や、人間が席を外した後にレビューする作業を進めたい | [`/pstack:figure-it-out`](../figure-it-out/SKILL.md) |
 | 実行中の意思決定ログを記録し、後からレビューできるようにしたい | [`/pstack:show-me-your-work`](../show-me-your-work/SKILL.md) |
