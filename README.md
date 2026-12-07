@@ -131,6 +131,7 @@ morning.
 | [`/pstack:setup-pstack`](./skills/setup-pstack/SKILL.md) | ロールごとに pstack が使用するモデルを選択したいとき。利用可能なモデルを検出し、設定ルールを書き出します。 |
 | [`/pstack:reflect`](./skills/reflect/SKILL.md) | 長時間のタスクが完了した後、そこで得た手順や教訓をスキルの編集内容として定着させたいとき。 |
 | [`/pstack:correct`](./skills/correct/SKILL.md) | エージェントの同じミスを何度も修正しているとき。履歴からミスのパターンを抽出し、機能する最も高いレイヤー（アーキテクチャ → 型・Lint・CI → テスト → 最後にドキュメント）で修正し、各ルールとそれを強制する仕組みを対応付けた表を維持します。 |
+| [`/pstack:no-prose`](./skills/no-prose/SKILL.md) | エージェント向け Markdown の肥大化を削減したいとき。ドキュメント・ルール・スキルを棚卸しし、強制可能な主張をコード・型・Lint・テストに置き換え、死んだ文章を削除し、ブラインド・アブレーション（目隠しによる切り分け検証）に不合格となった残存テキストを削除します。 |
 | [`/pstack:teach`](./skills/teach/SKILL.md) | 単なる要約ではなく、変更やサブシステムの仕組みを本質的に理解したいとき。`how` と `why` を実行し、図解を1つずつ積み上げながら平易な解説を組み立てます。 |
 | [`/pstack:tdd`](./skills/tdd/SKILL.md) | バグ修正において、低コストで実行できるローカルテスト環境があるとき。まず失敗するテストを書き、その後に修正を行います。 |
 | [`/pstack:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | ベンチマークを実行したり、高速化やリグレッションを計測したりしたとき。数値を報告したり意思決定に使ったりする前に、その数値の妥当性（ボトルネック要因、チューニング条件、エラー有無、反復実行、エンドツーエンドでの意義）を精査します。 |
@@ -188,6 +189,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /pstack:reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /pstack:correct
+no-prose:          /pstack:no-prose
 show-me-your-work: /pstack:show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /pstack:automate-me
 help:              /pstack:poteto-help which skill should i use to review this branch?

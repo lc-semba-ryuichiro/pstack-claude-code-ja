@@ -7,6 +7,7 @@
 - `/pstack:poteto-mode <thread> を読んで、根本的な課題を自分の言葉・平易な日本語で言い直して。`
 - `/pstack:in-your-own-words <長文や雑多な依頼内容>`
 - `/pstack:sharpen <これから送ろうとしているプロンプト>`
+- `/pstack:reframe <作ろうとしているものを、自分の言葉で>`
 - `/pstack:poteto-mode なぜ <symptom> が起きているのか調査して。分かっている事実、参照したデータ、最も有力な仮説を教えて。まだコードは一切変更しないで。`
 - `/pstack:how を使って <subsystem> の仕組みを把握して。そのあと /pstack:why を使って最近なぜ壊れたのか背景を突き止めて。`
 - `/pstack:recall 先週自分が進めていた <topic> に関する作業を呼び出して、そのあと <issue> を読んで。`
@@ -34,6 +35,7 @@
 ## レビューと出荷（Review and ship）
 
 - `/pstack:interrogate ブランチ全体を疑いの目を持って徹底的に攻めて。まだ何も変更しないで。本物のバグやリグレッションでない限り、細かい重箱の隅つつきは不要。`（出力された Dropped（却下）リストにも必ず目を通してください）
+- `/pstack:no-prose <dir or repo>` はエージェント向け Markdown を監査し、強制可能なルールをコードや Lint に組み込み、残りをブラインド・アブレーションで削ります。
 - `/pstack:create-formal-verification-skill <steps> が並行に割り込んだりリトライされたりしても、<module> 内で <property> が常に成り立つことを証明して。`（該当コードにマージやリファクタリングが入った後は `/pstack:maintain-formal-verification-skill` を実行します）
 - `/pstack:swarm <dir> 配下の全パッケージをそれぞれのチェックスクリプトで検証して。1パッケージにつきワーカー1体を割り当て、1つのレポートにまとめて。`
 - `/pstack:poteto-mode PR を作成して。順序立てられた小さなコミット群にし、PR の説明文に動作の証拠を記載して。`
