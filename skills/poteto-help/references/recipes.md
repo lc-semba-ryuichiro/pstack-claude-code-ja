@@ -35,7 +35,7 @@
 ## レビューと出荷（Review and ship）
 
 - `/pstack:interrogate ブランチ全体を疑いの目を持って徹底的に攻めて。まだ何も変更しないで。本物のバグやリグレッションでない限り、細かい重箱の隅つつきは不要。`（出力された Dropped（却下）リストにも必ず目を通してください）
-- `/pstack:no-prose <dir or repo>` はエージェント向け Markdown を監査し、強制可能なルールをコードや Lint に組み込み、残りをブラインド・アブレーションで削ります。
+- `/pstack:no-prose <dir or repo>` はエージェント向け Markdown を監査し、強制可能なルールをコードや Lint に組み込み、残りを外した版とのブラインド比較で削ります。
 - `/pstack:create-formal-verification-skill <steps> が並行に割り込んだりリトライされたりしても、<module> 内で <property> が常に成り立つことを証明して。`（該当コードにマージやリファクタリングが入った後は `/pstack:maintain-formal-verification-skill` を実行します）
 - `/pstack:swarm <dir> 配下の全パッケージをそれぞれのチェックスクリプトで検証して。1パッケージにつきワーカー1体を割り当て、1つのレポートにまとめて。`
 - `/pstack:poteto-mode PR を作成して。順序立てられた小さなコミット群にし、PR の説明文に動作の証拠を記載して。`

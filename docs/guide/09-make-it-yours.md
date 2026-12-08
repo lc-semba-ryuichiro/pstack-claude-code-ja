@@ -55,9 +55,9 @@
 /pstack:no-prose
 ```
 
-[`/pstack:no-prose`](../../skills/no-prose/SKILL.md) は対象範囲内の非構造化エージェント向け Markdown（`AGENTS.md`、`CLAUDE.md`、`.claude/rules/**`、`.claude/skills/**`、およびアーキテクチャドキュメント）を監査し、機械的に強制可能な主張をコード・型・Lint・テストとして実装し、コードや既存チェックで既に強制されている主張を削除します。それでも文章が残る場合は、[Eval プレイブック](../../skills/poteto-mode/playbooks/eval.md)に従って3群のブラインド・アブレーションを実行し、事前登録した削除基準（prune bar）に達しないテキストを削除します。
+[`/pstack:no-prose`](../../skills/no-prose/SKILL.md) は対象範囲内のエージェント向けの非構造化 Markdown（`AGENTS.md`、`CLAUDE.md`、`.claude/rules/**`、`.claude/skills/**`、およびアーキテクチャドキュメント）を監査し、機械的に強制可能な主張をコード・型・Lint・テストとして実装し、コードや既存チェックで既に強制されている主張を削除します。それでも文章が残る場合は、[Eval プレイブック](../../skills/poteto-mode/playbooks/eval.md)に従って、文章の量を変えた3群でブラインド比較を行い、事前登録した削除基準（prune bar）に届かなかった文章を削除します。
 
-`/pstack:correct` と `/pstack:no-prose` は役割を分担しています。`/pstack:correct` は繰り返されるエージェントのミスを起点に修正を組み込み、`/pstack:no-prose` は既存のドキュメント・ルール・スキルをトップダウンで監査してブラインド・アブレーションに落ちた文章を削除します。
+`/pstack:correct` と `/pstack:no-prose` は役割を分担しています。`/pstack:correct` は繰り返されるエージェントのミスを起点に修正をコードやチェックに組み込み、`/pstack:no-prose` は既存のドキュメント・ルール・スキルをトップダウンで監査し、外した版とのブラインド比較で効果が確認できなかった文章を削除します。
 
 ## 特定の目的に特化したスキルを作成する
 
